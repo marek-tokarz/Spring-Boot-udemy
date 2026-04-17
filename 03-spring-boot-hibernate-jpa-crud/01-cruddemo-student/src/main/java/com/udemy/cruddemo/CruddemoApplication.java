@@ -35,12 +35,15 @@ public class CruddemoApplication {
 		System.out.println("Creating new student object");
 		Student tempStudent = new Student("Daffy", "Duck", "daffy@gmail.com");
 
+		int theId = tempStudent.getId();
+		System.out.println("Saved student, generated id - before saving to the database: " + theId);
+
 		// save the student
 		System.out.println("Saving the student");
 		studentDAO.save(tempStudent);
 
 		// display id of the saved student
-		int theId = tempStudent.getId();
+		theId = tempStudent.getId();
 		System.out.println("Saved student, generated id: " + theId);
 
 		// retrieve student based on the id: primary key
