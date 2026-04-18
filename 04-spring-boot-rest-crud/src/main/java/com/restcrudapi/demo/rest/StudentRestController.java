@@ -3,6 +3,7 @@ package com.restcrudapi.demo.rest;
 import com.restcrudapi.demo.entity.Student;
 import jakarta.annotation.PostConstruct;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -33,5 +34,15 @@ public class StudentRestController {
     public List<Student> getStudents() {
 
         return theStudents;
+    }
+
+    // define endpoint "/students/{studentId}" - return a specific student - by index
+
+    @GetMapping("students/{studentId")
+    public Student getStudent(@PathVariable int studentId) {
+
+        // index at the list
+
+        return theStudents.get(studentId);
     }
 }
