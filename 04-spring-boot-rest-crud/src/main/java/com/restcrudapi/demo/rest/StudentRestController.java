@@ -38,7 +38,7 @@ public class StudentRestController {
 
     // define endpoint "/students/{studentId}" - return a specific student - by index
 
-    @GetMapping("students/{studentId")
+    @GetMapping("students/{studentId}")
     public Student getStudent(@PathVariable int studentId) {
 
         // index at the list
