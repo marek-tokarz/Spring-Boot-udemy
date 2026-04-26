@@ -24,7 +24,7 @@ public class CruddemoApplication {
 
 			// createStudent(studentDAO);
 
-			// createMutlipleStudents(studentDAO);
+			createMutlipleStudents(studentDAO);
 
 			// readStudent(studentDAO);
 
@@ -36,7 +36,7 @@ public class CruddemoApplication {
 
 			// deleteStudent(studentDAO);
 
-			deleteAllStudents(studentDAO);
+			// deleteAllStudents(studentDAO);
 		};
 	}
 
