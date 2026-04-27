@@ -2,18 +2,23 @@ package com.example.cruddemo.rest;
 
 import com.example.cruddemo.entity.Employee;
 import com.example.cruddemo.service.EmployeeService;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import org.springframework.web.bind.annotation.*;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
 public class EmployeeRestController {
 
+    private JsonMapper jsonMapper;
     private EmployeeService employeeService;
 
     // to be refactored later with service layer: inject employee dao (constructor injection)
-    public EmployeeRestController(EmployeeService theEmployeeService) {
+    public EmployeeRestController(EmployeeService theEmployeeService, JsonMapper theJsonMapper) {
+        jsonMapper = theJsonMapper;
         employeeService = theEmployeeService;
     }
 
@@ -58,6 +63,31 @@ public class EmployeeRestController {
     public Employee updateEmployee(@RequestBody Employee theEmployee) {
 
         Employee dbEmployee = employeeService.save(theEmployee);
+
+        return dbEmployee;
+    }
+
+    // add mapping for PATCH
+
+    @PatchMapping("employees/{employeeId}")
+    public Employee patchEmployee(@PathVariable int employeeId,
+                                  @RequestBody Map<String, Object> patchPayload) {
+
+        Employee tempEmployee = employeeService.findById(employeeId);
+
+        // throw exception if null
+        if(tempEmployee == null) {
+            throw new RuntimeException("Employee id not found - " + employeeId);
+        }
+
+        // throw exception if request body contains "id" key
+        if(patchPayload.containsKey("id")) {
+            throw new RuntimeException("Employee id not allowed in request body - " + employeeId);
+        }
+
+        Employee patchedEmployee = jsonMapper.updateValue(tempEmployee, patchPayload);
+
+        Employee dbEmployee = employeeService.save(patchedEmployee);
 
         return dbEmployee;
     }
