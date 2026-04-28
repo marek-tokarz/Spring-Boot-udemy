@@ -1,6 +1,5 @@
 package com.example.cruddemo.service;
 
-import com.example.cruddemo.dao.EmployeeDAO;
 import com.example.cruddemo.entity.Employee;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
